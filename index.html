@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0b">
-  <meta name="description" content="July Mighty Apps alpha distribution page for Android APK downloads">
+  <meta name="description" content="July Mighty Apps alpha distribution page for Android and Windows downloads">
   <title>July Mighty Apps (Alpha)</title>
   <style>
     :root{
@@ -52,9 +52,9 @@
 </head>
 <body>
   <main class="wrap">
-    <div class="eyebrow">Android / Direct APK Distribution</div>
+    <div class="eyebrow">Android &amp; Windows / Direct Distribution</div>
     <h1>July Mighty Apps (Alpha)</h1>
-    <p class="lead">This is the alpha download page for our Android apps. Choose an app below to download its APK directly before the official Google Play releases.</p>
+    <p class="lead">This is the alpha download page for our Android and Windows apps. Choose an available build below to download it directly.</p>
 
     <section class="grid">
       <article class="card">
@@ -71,6 +71,12 @@
         </div>
         <a class="download" href="https://github.com/ametalk82-del/Apps/releases/download/alpha-current/Dragon-Ball-Super-AR-Battle-Taikan-Kamehameha.apk">DOWNLOAD APK</a>
         <details><summary>SHA-256</summary><p>53456d37db4bbc433c4d92d063497aaf9fce35805cedea07f5b2e988dc1e70b8</p></details>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+          <p class="meta">Windows x64 · Standalone EXE · Alpha 0.1 · 303.6 MB</p>
+          <a class="download" id="windows-build-download" href="https://github.com/ametalk82-del/Apps/releases/tag/alpha-current">VIEW WINDOWS RELEASE</a>
+          <p class="meta" id="windows-build-status" role="status" style="margin:10px 0 0">Checking Windows build availability. The release page lists currently available files.</p>
+          <details><summary>Windows EXE SHA-256</summary><p>0c1d83085c9a92e3b85b39497eb78ed8773bf53508a3767ea621fc7a569fecda</p></details>
+        </div>
       </article>
 
       <article class="card">
@@ -107,10 +113,32 @@
     </section>
 
     <section class="note">
-      <strong>Installation:</strong> Download the APK and open it on your Android device. If Android asks for permission, allow installation from your browser or file manager. These are alpha builds, so bugs, unfinished features, and future changes are expected.
+      <strong>Installation:</strong> Download the APK and open it on your Android device. If Android asks for permission, allow installation from your browser or file manager. For Windows, download the standalone x64 EXE when available and open it on a compatible Windows PC. These are alpha builds, so bugs, unfinished features, and future changes are expected.
     </section>
 
-    <footer>Direct distribution for Android</footer>
+    <footer>Direct distribution for Android and Windows</footer>
   </main>
+  <script>
+    (async function () {
+      const button = document.getElementById('windows-build-download');
+      const status = document.getElementById('windows-build-status');
+      const name = 'DBSuper-Battle-Windows-Alpha-0.1-Standalone-x64.exe';
+      try {
+        const response = await fetch('https://api.github.com/repos/ametalk82-del/Apps/releases/tags/alpha-current');
+        if (!response.ok) throw new Error('Release lookup unavailable');
+        const release = await response.json();
+        const asset = (release.assets || []).find(a => a.name === name && a.state === 'uploaded' && a.size === 303562240);
+        if (asset) {
+          button.href = 'https://github.com/ametalk82-del/Apps/releases/download/alpha-current/' + name;
+          button.textContent = 'DOWNLOAD EXE';
+          status.textContent = 'Windows standalone build available.';
+        } else {
+          status.textContent = 'Windows build is pending upload.';
+        }
+      } catch (e) {
+        status.textContent = 'Availability could not be checked. Open the release page to see available files.';
+      }
+    })();
+  </script>
 </body>
 </html>
